@@ -3,7 +3,7 @@ const inArchive=location.pathname.includes('/simc26/');
 const root=inArchive?'../':'';
 const current=location.pathname.split('/').pop()||'index.html';
 const navLinks=links.map(([name,url,icon])=>'<a class="nav-link '+(!inArchive&&url===current?'active':'')+'" href="'+root+url+'"><i class="fa-solid '+icon+'" aria-hidden="true"></i><span>'+name+'</span></a>').join('');
-const archiveDesktop='<div class="nav-dropdown"><button class="nav-link archive-trigger" type="button" aria-expanded="false">Archived <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="archive-menu"><a href="'+root+'simc26/index.html">SIMC 2026</a></div></div>';
+const archiveDesktop='<div class="nav-dropdown"><button id="archiveDesktopToggle" class="nav-link archive-trigger" type="button" aria-expanded="false">Archived <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="archive-menu"><a href="'+root+'simc26/index.html">SIMC 2026</a></div></div>';
 const archiveMobile='<div class="drawer-archive"><button id="archiveToggle" type="button" aria-expanded="false">Archived <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><a id="archiveLink" href="'+root+'simc26/index.html">SIMC 2026</a></div>';
 const header=document.getElementById('site-header');
 if(header){
@@ -13,6 +13,7 @@ if(header){
  button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));
  close.addEventListener('click',()=>setMenu(false));overlay.addEventListener('click',()=>setMenu(false));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&button.getAttribute('aria-expanded')==='true')setMenu(false)});
+ const desktopArchiveToggle=document.getElementById('archiveDesktopToggle');if(desktopArchiveToggle){const dropdown=desktopArchiveToggle.parentElement;desktopArchiveToggle.addEventListener('click',()=>{const open=desktopArchiveToggle.getAttribute('aria-expanded')!=='true';desktopArchiveToggle.setAttribute('aria-expanded',String(open))});dropdown.addEventListener('mouseenter',()=>desktopArchiveToggle.setAttribute('aria-expanded','true'));dropdown.addEventListener('mouseleave',()=>desktopArchiveToggle.setAttribute('aria-expanded','false'));document.addEventListener('click',event=>{if(!dropdown.contains(event.target))desktopArchiveToggle.setAttribute('aria-expanded','false')});dropdown.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>desktopArchiveToggle.setAttribute('aria-expanded','false')))}
  const archiveToggle=document.getElementById('archiveToggle');if(archiveToggle)archiveToggle.addEventListener('click',()=>{const open=archiveToggle.getAttribute('aria-expanded')!=='true';archiveToggle.setAttribute('aria-expanded',String(open));document.getElementById('archiveLink').classList.toggle('open',open)});
  drawer.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{drawer.classList.remove('open');overlay.classList.remove('open');document.body.classList.remove('menu-open')}));
 }
