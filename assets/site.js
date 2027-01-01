@@ -18,3 +18,12 @@ if(header){
 }
 const footer=document.getElementById('site-footer');
 if(footer){const year=inArchive?'2026':'2027';const host=inArchive?'Ho Chi Minh City University of Banking':'Mekong University';const place=inArchive?'Ho Chi Minh City, Vietnam':'Vinh Long, Vietnam';footer.innerHTML='<footer class="bg-simc-ink text-stone-300"><div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-black text-white">SIMC '+year+'</p><p class="mt-1 text-sm">'+host+' · '+place+'</p><a class="mt-2 inline-block text-sm text-orange-300 hover:underline" href="mailto:info@simc-conf.org">info@simc-conf.org</a></div><p class="text-xs">© '+year+' SIMC. All rights reserved.</p></div></footer>'}
+
+if(inArchive){
+ const archiveItems=[['Home','index.html','fa-house'],['Call for Papers','call-for-papers.html','fa-file-lines'],['Committees','committees.html','fa-people-group'],['Program','program.html','fa-calendar-days'],['Keynotes','keynotes.html','fa-microphone-lines'],['Venue','venue.html','fa-location-dot']];
+ const floating=document.createElement('nav');
+ floating.className='archive-float-nav';
+ floating.setAttribute('aria-label','SIMC 2026 page navigation');
+ floating.innerHTML=archiveItems.map(([name,url,icon])=>'<a href="'+url+'" class="'+(url===current?'active':'')+'" '+(url===current?'aria-current="page"':'')+' title="'+name+'"><i class="fa-solid '+icon+'" aria-hidden="true"></i><span>'+name+'</span></a>').join('');
+ document.body.appendChild(floating);
+}
