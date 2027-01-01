@@ -56,3 +56,10 @@ body.menu-open{overflow:hidden}
 .drawer-archive button i{font-size:11px}
 .drawer-archive>a{display:none;margin:4px 0 4px 18px;padding:12px 14px;border-left:2px solid #ef6b24;background:#faf9f6;color:#44403c;font-size:13px;font-weight:700}
 .drawer-archive>a.open{display:block}
+
+/* Floating section navigation for the SIMC 2026 archive */
+.archive-float-nav{position:fixed;top:50%;right:14px;z-index:55;display:flex;flex-direction:column;gap:3px;transform:translateY(-50%);border:1px solid #d6d3d1;background:rgba(255,255,255,.97);padding:6px;box-shadow:0 8px 28px rgba(0,0,0,.13);backdrop-filter:blur(8px)}
+.archive-float-nav a{display:flex;min-width:42px;min-height:42px;align-items:center;gap:11px;padding:0 12px;color:#57534e;font-size:11px;font-weight:800;white-space:nowrap;transition:background .15s,color .15s}
+.archive-float-nav a i{width:16px;text-align:center;font-size:14px}
+.archive-float-nav a:hover,.archive-float-nav a.active{background:#fff3eb;color:#ef6b24}
+@media(max-width:767px){.archive-float-nav{right:6px;padding:4px}.archive-float-nav a{min-width:36px;min-height:38px;justify-content:center;padding:0 8px}.archive-float-nav a span{display:none}}
